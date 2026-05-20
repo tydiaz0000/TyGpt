@@ -52,7 +52,7 @@ export default function Calculator() {
     function typeWriter(text: string) {
         let index = 0;
         let output = "";
-        const speed = Math.floor(Math.random() * 40) + 30;
+        const speed = Math.floor(Math.random() * 40) + 10;
         const interval = setInterval(() => {
             output += text[index];
             setAnswer(output);
@@ -69,11 +69,11 @@ export default function Calculator() {
     return(
         <div className="max-h-full h-screen flex items-center">
             <div className="bg-blue-950/30 p-8 rounded-4xl shadow-[-2px_2px_10px_1px] shadow-gray-500/50 border border-blue-50/10">
-                <div className="h-40 flex flex-col gap-2.5 mb-2.5">
+                <div className="max-h-80 flex flex-col gap-2.5 mb-2.5">
                     <div className="h-12 flex items-center justify-end p-2.5 rounded-2xl bg-blue-100/20 ">
                         <h1 className="text-2xl text-gray-200">{input}</h1>
                     </div>
-                    <div className="flex max-w-100 w-100 overflow-y-auto items-center justify-start p-2.5 bg-amber-50 flex-1 rounded-2xl bg-blue-100/20">
+                    <div className="flex max-w-100 w-100 min-h-12 overflow-y-auto items-center justify-start p-2.5 bg-amber-50 flex-1 rounded-2xl bg-blue-100/20">
                         {loading ?
                         <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" /> :
                         <h1 className="text-l text-gray-200">{answer}</h1>}
