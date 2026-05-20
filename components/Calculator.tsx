@@ -5,6 +5,7 @@ export default function Calculator() {
     const [input, setInput] = useState("");
     const [answer, setAnswer] = useState("");
     const [loading, setLoading] = useState(false);
+    const [isAnswering, setIsAnswering] = useState(false);
     function buttonClicked(label: string) {
         switch (label) {
             case "=":
@@ -21,6 +22,10 @@ export default function Calculator() {
     }
 
     async function getAnswer() {
+        if (loading || isAnswering) {
+            return
+        }
+
         let reply = "Something went wrong.";
         try {
             setLoading(true);
@@ -50,6 +55,7 @@ export default function Calculator() {
     }
 
     function typeWriter(text: string) {
+        setIsAnswering(true);
         let index = 0;
         let output = "";
         const speed = Math.floor(Math.random() * 40) + 10;
@@ -62,9 +68,12 @@ export default function Calculator() {
 
             if (index >= text.length) {
             clearInterval(interval);
+            setIsAnswering(false);
 
             }
         }, speed);
+
+
     }
     return(
         <div className="max-h-full h-screen flex items-center">
